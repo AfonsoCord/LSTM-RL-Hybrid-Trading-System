@@ -1,6 +1,8 @@
 import os
+import sys
 import numpy as np
 from collections import defaultdict
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "core"))
 from pair_trading_env_teste3 import load_datasets_from_precomputed, SEQ_LEN
 
 SPREAD_TYPE  = "LogSpreadsTreinoUpdated"

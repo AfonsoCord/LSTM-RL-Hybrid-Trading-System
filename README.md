@@ -1,4 +1,4 @@
-# RL Pair Trading Thesis
+# LSTM-RL-Hybrid-Trading-System
 
 A hybrid LSTM and reinforcement learning system for statistical arbitrage pair trading on S&P 500 stocks, trained walk forward on data from 2007 to 2025. That period was chosen deliberately to expose the models to several distinct market regimes, including the 2007-09 financial crisis, the 2020 covid crash and recovery, and the more recent rate hiking cycle.
 
@@ -17,13 +17,18 @@ Python, PyTorch, Gymnasium, Stable-Baselines3 (MaskablePPO), Optuna, statsmodels
 
 ## Contents
 
-* `precompute_features.py` builds per-pair feature files from raw price data, including cointegration tests, half life estimation, and LSTM feature extraction.
-* `pair_trading_env_teste3.py` the `gymnasium.Env` implementing the pair trading environment used by the RL agent.
-* `treinar_modelo_longo.py` walk forward continual training of the MaskablePPO agent across expanding yearly folds.
-* `optuna_masked_ppo_teste3.py` Optuna hyperparameter search over the RL agent, with pruning and Pareto trial selection.
-* `LSTM*.ipynb` LSTM training and evaluation notebooks for the spread classification stage.
-* `ReinforcementLearning*.ipynb`, `ReforcoSimples.ipynb`, `simpleDoubleDown.ipynb`, `dynamicstoplosses.ipynb` reinforcement learning experiments and variants.
-* `avaliar_pareto_test.py`, `analisar_*.py`, `plot_*.py` ad hoc evaluation and analysis scripts, run directly rather than through a test runner.
+Folders are organized by stage of the pipeline, in the order the workflow above runs.
+
+* `data_preparation/` `tratamentodados.ipynb` collects and treats the raw price data for the full 2007-2025 universe.
+* `pair_selection/` `PositionSizingHRP.ipynb` and `benchmarkmodels.ipynb` cover cointegration and OU based half life estimation and benchmark classic trading rules against the selected pairs; `teste.ipynb` is exploratory scratch work on cointegration testing.
+* `lstm/` `LSTM.ipynb`, `LSTMTreino.ipynb`, `LSTMTreinoWeights.ipynb`, `LSTMTreinofinal.ipynb` train and evaluate the spread classification LSTMs.
+* `reinforcement_learning/` `ReinforcementLearning.ipynb`, `ReinforcementLearningFinal.ipynb`, `ReforcoSimples.ipynb`, `simpleDoubleDown.ipynb`, `dynamicstoplosses.ipynb` are the RL agent experiments and variants.
+* `core/` the production pipeline: `precompute_features.py` builds per-pair feature files from raw price data, including cointegration tests, half life estimation, and LSTM feature extraction; `pair_trading_env_teste3.py` is the `gymnasium.Env` implementing the pair trading environment; `treinar_modelo_longo.py` runs walk forward continual training of the MaskablePPO agent; `optuna_masked_ppo_teste3.py` is the Optuna hyperparameter search over the RL agent, with pruning and Pareto trial selection.
+* `analysis/` evaluation and plotting scripts run directly against the trained models and precomputed features, including `avaliar_pareto_test.py`, `analisar_*.py`, `plot_*.py`, and `extract_rl_*.py`.
+* `scripts/` small one off utilities used during data preparation, such as half life patching and beta recalculation.
+* `assets/` sector reference data and analysis plots.
+
+Every notebook's first cell changes the working directory to the repository root if it is not already there, so relative data paths (`data/`, `Spreads/`, `TodosComputedFeatures/`, `models/`, etc.) keep working regardless of which subfolder the notebook lives in.
 
 ## Setup
 

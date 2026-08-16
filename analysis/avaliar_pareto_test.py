@@ -6,9 +6,12 @@ import optuna
 import torch
 import json
 import os
+import sys
 from sb3_contrib import MaskablePPO
 from sb3_contrib.common.wrappers import ActionMasker
 from stable_baselines3.common.vec_env import DummyVecEnv
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "core"))
 from pair_trading_env_teste3 import PairTradingEnvTeste3, load_datasets_from_precomputed
 from optuna_masked_ppo_teste3 import (
     SPREAD_TYPE, TESTE_ID, RESULTS_DIR, FEATURES_DIR,
