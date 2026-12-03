@@ -2,6 +2,12 @@
 
 Code for the MSc dissertation *An Automated Approach for Capital Reinforcement in Pair Trading* (University of Coimbra, 2026). It combines an LSTM classifier and a Maskable PPO agent to trade pairs of S&P 500 stocks, deciding when to enter, when to add capital to a position, when to cut it back and when to exit. The data covers 2007 to 2025 so that the models see several market regimes, including the 2007-09 financial crisis, the 2020 covid crash and recovery, and the rate hiking cycle that followed.
 
+## The thesis in one minute
+
+[![Watch the video: the thesis in one minute](assets/thesis-video-thumb.png)](assets/thesis-video.mp4)
+
+*Click the image to watch the video (78 s, narrated).*
+
 ## The problem
 
 Pair trading buys one stock and shorts another whose prices usually move together, betting that a temporary gap between them will close. It worked well for decades: Gatev et al. (2006) report average returns of about 11% a year between 1962 and 2002. Since then, as most trading became algorithmic, those returns have fallen. Do and Faff (2010) found a 57% drop from 1989 to 2002 compared with 1962 to 1988, and a further 33% drop from 2003 to 2009.
