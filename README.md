@@ -4,9 +4,7 @@ Code for the MSc dissertation *An Automated Approach for Capital Reinforcement i
 
 ## The thesis in one minute
 
-[![Watch the video: the thesis in one minute](assets/thesis-video-thumb.png)](assets/thesis-video.mp4)
-
-*Click the image to watch the video (78 s, narrated).*
+https://github.com/user-attachments/assets/b0426f10-d55e-4c1e-805a-5fa9e8d574a8
 
 ## The problem
 
